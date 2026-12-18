@@ -1,16 +1,37 @@
+
 <nav class="app-header navbar navbar-expand bg-body">
 
     <div class="container-fluid">
 
-        <ul class="navbar-nav">
+        {{-- LEFT NAVBAR --}}
+        <ul class="navbar-nav align-items-center">
 
+            {{-- BURGER MENU --}}
             <li class="nav-item">
-                <a class="nav-link"
-                   data-lte-toggle="sidebar"
-                   href="#"
-                   role="button">
-                    <i class="bi bi-list"></i>
-                </a>
+
+                <button type="button"
+                        class="nav-link border-0 bg-transparent"
+                        data-lte-toggle="sidebar"
+                        aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="24"
+                         height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round">
+
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+
+                    </svg>
+
+                </button>
+
             </li>
 
             <li class="nav-item d-none d-md-block">
@@ -22,33 +43,57 @@
 
         </ul>
 
-        <ul class="navbar-nav ms-auto">
 
-            <li class="nav-item dropdown">
+        {{-- RIGHT NAVBAR --}}
+        <ul class="navbar-nav ms-auto align-items-center">
 
-                <a class="nav-link"
-                   data-bs-toggle="dropdown"
-                   href="#">
+            {{-- THEME SWITCHER --}}
+            <li class="nav-item me-2">
 
+                <button type="button"
+                        id="themeToggle"
+                        class="btn btn-outline-secondary btn-sm"
+                        title="Change Theme"
+                        aria-label="Change Theme">
+
+                    <span id="themeIcon">☀</span>
+
+                    <span class="d-none d-md-inline ms-1"
+                          id="themeLabel">
+                        Light Mode
+                    </span>
+
+                </button>
+
+            </li>
+
+
+            {{-- USER INFORMATION --}}
+            <li class="nav-item d-none d-md-block">
+
+                <span class="nav-link">
                     {{ auth()->user()->name }}
+                </span>
 
-                </a>
+            </li>
 
-                <div class="dropdown-menu dropdown-menu-end">
 
-                    <form method="POST"
-                          action="{{ route('logout') }}">
+            {{-- LOGOUT BUTTON --}}
+            <li class="nav-item">
 
-                        @csrf
+                <form method="POST"
+                      action="{{ route('logout') }}">
 
-                        <button type="submit"
-                                class="dropdown-item">
-                            Logout
-                        </button>
+                    @csrf
 
-                    </form>
+                    <button type="submit"
+                            class="btn btn-danger btn-sm">
 
-                </div>
+                        <span>Logout</span>
+
+                    </button>
+
+                </form>
 
             </li>
 
