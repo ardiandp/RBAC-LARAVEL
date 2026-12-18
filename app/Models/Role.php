@@ -42,4 +42,6 @@ class Role extends Model
             'permission_role'
         )->withTimestamps();
     }
+
+    
 }

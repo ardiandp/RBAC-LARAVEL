@@ -4,6 +4,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\RoleController;
 
 /*
 |--------------------------------------------------------------------------
@@ -54,6 +55,37 @@ Route::middleware('auth')->group(function () {
     // Logout
     Route::post('/logout', [LoginController::class, 'logout'])
         ->name('logout');
+
+
+// Role Management
+Route::prefix('roles')->name('roles.')->group(function () {
+
+    Route::get('/', [RoleController::class, 'index'])
+        ->middleware('permission:roles.view')
+        ->name('index');
+
+    Route::get('/create', [RoleController::class, 'create'])
+        ->middleware('permission:roles.create')
+        ->name('create');
+
+    Route::post('/', [RoleController::class, 'store'])
+        ->middleware('permission:roles.create')
+        ->name('store');
+
+    Route::get('/{role}/edit', [RoleController::class, 'edit'])
+        ->middleware('permission:roles.edit')
+        ->name('edit');
+
+    Route::put('/{role}', [RoleController::class, 'update'])
+        ->middleware('permission:roles.edit')
+        ->name('update');
+
+    Route::delete('/{role}', [RoleController::class, 'destroy'])
+        ->middleware('permission:roles.delete')
+        ->name('destroy');
+
+});
+
 
 });
 

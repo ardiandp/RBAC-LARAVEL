@@ -6,6 +6,9 @@ use Illuminate\Support\ServiceProvider;
 use App\Services\MenuService;
 use Illuminate\Support\Facades\View;
 
+use Illuminate\Support\Facades\Gate;
+use App\Models\User;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -31,5 +34,9 @@ class AppServiceProvider extends ServiceProvider
 
         $view->with('menus', $menus);
     });
+
+    Gate::before(function (User $user, string $ability) {
+    return $user->hasPermission($ability) ? true : null;
+        });
     }
 }
