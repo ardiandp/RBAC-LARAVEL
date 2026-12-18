@@ -165,29 +165,38 @@ class RbacSeeder extends Seeder
         // Tidak perlu menyimpan seluruh permission.
 
 
+    
         /*
         |--------------------------------------------------------------------------
-        | 4. ASSIGN SUPER ADMIN ROLE TO INITIAL USER
+        | 4. ASSIGN ROLES TO USERS
         |--------------------------------------------------------------------------
         */
 
-        $admin = User::where(
-            'email',
-            'admin@irnisdev.com'
-        )->first();
+        $userRoles = [
+            'admin@irnisdev.com' => 'super-admin',
 
-        if ($admin) {
+            'administrator@irnisdev.com' => 'administrator',
 
-            $superAdmin = Role::where(
-                'slug',
-                'super-admin'
-            )->firstOrFail();
+            'operator@irnisdev.com' => 'operator',
 
-            $admin->roles()->syncWithoutDetaching([
-                $superAdmin->id,
-            ]);
+            'viewer@irnisdev.com' => 'viewer',
+        ];
 
+        foreach ($userRoles as $email => $roleSlug) {
+
+            $user = User::where('email', $email)->first();
+
+            $role = Role::where('slug', $roleSlug)->first();
+
+            if ($user && $role) {
+
+                $user->roles()->sync([
+                    $role->id,
+                ]);
+
+            }
         }
+
 
 
         /*
