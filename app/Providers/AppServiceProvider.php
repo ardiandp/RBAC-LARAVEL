@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use App\Services\MenuService;
+use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,5 +22,14 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //
+        View::composer('partials.sidebar', function ($view) {
+        $user = auth()->user();
+
+        $menus = $user
+            ? app(MenuService::class)->getVisibleMenus($user)
+            : collect();
+
+        $view->with('menus', $menus);
+    });
     }
 }

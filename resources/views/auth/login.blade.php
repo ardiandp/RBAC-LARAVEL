@@ -92,9 +92,92 @@
 
             </form>
 
+@if(app()->environment('local'))
+    <div class="card card-outline card-info mt-4">
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class="bi bi-person-check me-1"></i>
+                Akun Demo Pengujian RBAC
+            </h3>
+        </div>
+
+        <div class="card-body p-2">
+            <p class="text-muted small mb-2">
+                Pilih akun untuk mengisi form login secara otomatis.
+            </p>
+
+            @php
+                $demoAccounts = [
+                    [
+                        'role' => 'Super Administrator',
+                        'email' => 'admin@irnisdev.com',
+                        'password' => 'Admin12345',
+                    ],
+                    [
+                        'role' => 'Administrator',
+                        'email' => 'administrator@irnisdev.com',
+                        'password' => 'Administrator123',
+                    ],
+                    [
+                        'role' => 'Operator',
+                        'email' => 'operator@irnisdev.com',
+                        'password' => 'Operator123',
+                    ],
+                    [
+                        'role' => 'Viewer',
+                        'email' => 'viewer@irnisdev.com',
+                        'password' => 'Viewer123',
+                    ],
+                ];
+            @endphp
+
+            @foreach($demoAccounts as $account)
+                <div class="d-flex align-items-center justify-content-between border-bottom py-2">
+                    <div>
+                        <strong class="d-block">
+                            {{ $account['role'] }}
+                        </strong>
+                        <small class="text-muted">
+                            {{ $account['email'] }}
+                        </small>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-outline-primary btn-demo-login"
+                        data-email="{{ $account['email'] }}"
+                        data-password="{{ $account['password'] }}"
+                    >
+                        Gunakan
+                    </button>
+                </div>
+            @endforeach
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.btn-demo-login').forEach(button => {
+            button.addEventListener('click', function () {
+                const emailInput = document.querySelector('input[name="email"]');
+                const passwordInput = document.querySelector('input[name="password"]');
+
+                if (emailInput && passwordInput) {
+                    emailInput.value = this.dataset.email;
+                    passwordInput.value = this.dataset.password;
+
+                    emailInput.dispatchEvent(new Event('input', { bubbles: true }));
+                    passwordInput.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+            });
+        });
+    </script>
+@endif
+
         </div>
 
     </div>
+
+    
 
 </div>
 
